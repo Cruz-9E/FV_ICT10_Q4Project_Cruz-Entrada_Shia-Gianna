@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10-Emerald: Gallery</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <style>
+        body {
+            background-color: #f4f7f6; 
+            padding-top: 100px; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        }
+        nav {
+            background: #fff;
+            height: 80px;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        nav .logo {
+            float: left;
+            color: #333;
+            font-size: 18px;
+            font-weight: bold;
+            padding-left: 25px;
+            line-height: 80px;
+            text-decoration: none;
+        }
+        nav ul {
+            float: right;
+            margin-right: 25px;
+            margin-bottom: 0;
+        }
+        nav ul li {
+            display: inline-block;
+            line-height: 80px;
+            margin: 0 10px;
+        }
+        nav ul li a {
+            color: #555;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        nav ul li a:hover, nav ul li a.active {
+            background: #eee;
+            color: #000;
+        }
+        #check {
+            display: none;
+        }
+        .checkbtn {
+            font-size: 30px;
+            color: #333;
+            float: right;
+            line-height: 80px;
+            margin-right: 25px;
+            cursor: pointer;
+            display: none;
+        }
+        @media (max-width: 900px) {
+            .checkbtn { display: block; }
+            nav ul {
+                position: fixed;
+                width: 100%;
+                height: 100vh;
+                background: #fff;
+                top: 80px;
+                left: -100%;
+                text-align: center;
+                transition: all .5s;
+                z-index: 101;
+            }
+            nav ul li { display: block; margin: 40px 0; }
+            #check:checked ~ ul { left: 0; }
+        }
+        .photo-card {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+        .photo-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #e9ecef;
+        }
+        .photo-info {
+            padding: 15px;
+        }
+        .photo-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 2px;
+            color: #333;
+        }
+        .photo-caption {
+            color: #777;
+            font-size: 0.9rem;
+        }
+        .header-section {
+            text-align: center;
+            margin-bottom: 40px; 
+        }
+        footer {
+            background-color: #fff;
+            color: #777;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <input type="checkbox" id="check">
+        <label for="check" class="checkbtn">
+            <i class="fas fa-bars"></i>
+        </label>
+        <a href="index.html" class="logo">10-Emerald</a>
+        <ul>
+            <li><a href="index.html">Classmates</a></li>
+            <li><a href="track.html">Attendance Tracker</a></li>
+            <li><a class="active" href="photo.html">Gallery</a></li>
+        </ul>
+    </nav>
+
+    <div class="container mb-5">
+        <div class="header-section">
+            <h1 class="fw-bold text-dark">Highlights of Our 10-Emerald Journey</h1>
+            <p class="text-secondary">A collection of our best moments this school year</p>
+        </div>
+
+        <div id="gallery-grid" class="row g-4">
+            <div class="text-center py-5">
+                <div class="spinner-border text-primary" role="status"></div>
+                <p>Loading memories...</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2025-2026 10-Emerald. All rights reserved.
+    </footer>
+
+    <script type="py" src="photo.py"></script>
+</body>
+</html>

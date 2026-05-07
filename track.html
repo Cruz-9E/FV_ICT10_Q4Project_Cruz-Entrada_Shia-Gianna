@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10-Emerald: Attendance Tracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <style>
+        body {
+            background-color: #f4f7f6; 
+            padding-top: 100px; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        nav {
+            background: #fff;
+            height: 80px;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        nav .logo {
+            float: left;
+            color: #333;
+            font-size: 18px;
+            font-weight: bold;
+            padding-left: 25px;
+            line-height: 80px;
+            text-decoration: none;
+        }
+        nav ul {
+            float: right;
+            margin-right: 25px;
+        }
+        nav ul li {
+            display: inline-block;
+            line-height: 80px;
+            margin: 0 10px;
+        }
+        nav ul li a {
+            color: #555;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        nav ul li a:hover, nav ul li a.active {
+            background: #eee;
+            color: #000;
+        }
+        #check {
+            display: none;
+        }
+        .checkbtn {
+            font-size: 30px;
+            color: #333;
+            float: right;
+            line-height: 80px;
+            margin-right: 25px;
+            cursor: pointer;
+            display: none;
+        }
+        @media (max-width: 900px) {
+            .checkbtn { display: block; }
+            nav ul {
+                position: fixed;
+                width: 100%;
+                height: 100vh;
+                background: #fff;
+                top: 80px;
+                left: -100%;
+                text-align: center;
+                transition: all .5s;
+                z-index: 101;
+            }
+            nav ul li { display: block; margin: 40px 0; }
+            #check:checked ~ ul { left: 0; }
+        }
+        .container {
+            flex: 1;
+        }
+        .main-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+        }
+        .header-section {
+            text-align: center;
+            margin-bottom: 30px; 
+        }
+        .btn-primary {
+            background-color: #4a90e2; 
+            border: none; 
+            padding: 12px; 
+        }
+        .display-area {
+            background-color: #ffffff;
+            border-radius: 10px;
+            min-height: 350px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            overflow: hidden;
+        }
+        .display-area img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        footer {
+            background-color: #fff;
+            color: #777;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <input type="checkbox" id="check">
+        <label for="check" class="checkbtn">
+            <i class="fas fa-bars"></i>
+        </label>
+        <a href="index.html" class="logo">10-Emerald</a>
+        <ul>
+            <li><a href="index.html">Classmates</a></li>
+            <li><a class="active" href="track.html">Attendance Tracker</a></li>
+            <li><a href="photo.html">Gallery</a></li>
+        </ul>
+    </nav>
+
+    <div class="container" style="max-width: 800px;">
+        <div class="header-section">
+            <h2 class="fw-bold text-dark">Attendance Tracker</h2>
+            <p class="text-secondary">Update and visualize weekly absences</p>
+        </div>
+
+        <div class="card main-card p-4 mb-4">
+            <div class="row g-3">
+                <div class="col-md-5">
+                    <label class="form-label fw-bold">Select Day</label>
+                    <select id="day_select" class="form-select">
+                        <option value="0">Monday</option>
+                        <option value="1">Tuesday</option>
+                        <option value="2">Wednesday</option>
+                        <option value="3">Thursday</option>
+                        <option value="4">Friday</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Absences</label>
+                    <input type="number" id="absences" class="form-control" placeholder="0">
+                </div>
+                <div class="col-md-3 d-flex align-items-end">
+                    <button id="update-btn" class="btn btn-primary w-100" py-click="update_chart">Update Chart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card main-card p-4 mb-5">
+            <h5 class="fw-bold mb-3">Attendance Visualization</h5>
+            <div id="output" class="p-3 display-area">
+                <div id="loading-spinner" class="text-center">
+                    <div class="spinner-border text-primary" role="status"></div>
+                    <p class="mt-2 text-secondary">Loading tracker...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2025-2026 10-Emerald. All rights reserved.
+    </footer>
+
+    <py-config>
+        packages = ["numpy", "matplotlib"]
+    </py-config>
+    <script type="py" src="track.py"></script>
+</body>
+</html>
